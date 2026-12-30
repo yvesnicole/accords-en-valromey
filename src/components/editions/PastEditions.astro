@@ -1,5 +1,6 @@
 ---
 import SectionTitle from '../ui/SectionTitle.astro';
+import ComingSoonFrame from './ComingSoonFrame.astro';
 import MusicianGrid from '../musicians/MusicianGrid.astro';
 import { useTranslations } from '../../i18n/utils';
 import { getConcerts, getMusicians, getPastEditions } from '../../lib/data';
@@ -58,6 +59,31 @@ const editions = await Promise.all((await getPastEditions(locale)).map(async (ed
         <MusicianGrid musicians={edition.musicians} locale={locale} />
       </section>
     )}
+
+    <section class="bg-contrast py-16">
+      <div class="max-w-7xl mx-auto px-6">
+        <h3 class="font-serif text-3xl font-bold text-[#1A1A1A] text-center mb-12">{t('past.photos')}</h3>
+        {edition.photos.length > 0 ? (
+          <div class="columns-1 sm:columns-2 lg:columns-3 gap-6">
+            {edition.photos.map((photo) => (
+              <figure class="break-inside-avoid mb-6">
+                <img src={photo.image} alt={photo.caption || edition.title} loading="lazy" class="w-full h-auto rounded-card shadow-sm" />
+                {(photo.caption || photo.credit) && (
+                  <figcaption class="font-sans text-sm text-gray-600 mt-2">
+                    {photo.caption}
+                    {photo.credit && <span class="text-gray-500">{photo.caption && ' · '}© {photo.credit}</span>}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <div class="max-w-4xl mx-auto">
+            <ComingSoonFrame ratio="wide" eyebrow={edition.title} title={t('past.photosSoon')} note={t('past.photosNote')} />
+          </div>
+        )}
+      </div>
+    </section>
   </article>
 ))}
 

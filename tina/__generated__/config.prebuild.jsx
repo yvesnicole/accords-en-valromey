@@ -474,6 +474,19 @@ var config_default = defineConfig({
             description: "Les concerts et musiciens de cette ann\xE9e sont repris automatiquement."
           },
           { type: "string", name: "dates", label: "Dates et lieu" },
+          {
+            type: "object",
+            name: "photos",
+            label: "Photos",
+            description: "\xC0 remplir dans la version fran\xE7aise : la page anglaise reprend les m\xEAmes photos si sa liste est vide.",
+            list: true,
+            ui: { itemProps: (item) => ({ label: item?.caption || item?.image?.split("/").pop() || "Photo" }) },
+            fields: [
+              { type: "image", name: "image", label: "Photo", description: "Format JPG, moins de 500 Ko de pr\xE9f\xE9rence." },
+              { type: "string", name: "caption", label: "L\xE9gende" },
+              { type: "string", name: "credit", label: "Cr\xE9dit photo" }
+            ]
+          },
           { type: "rich-text", name: "body", label: "Bilan", isBody: true }
         ]
       },

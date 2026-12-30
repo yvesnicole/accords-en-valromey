@@ -414,16 +414,29 @@ type SupportInfoConnection implements Connection {
   edges: [SupportInfoConnectionEdges]
 }
 
+type PastEditionPhotos {
+  image: String
+  caption: String
+  credit: String
+}
+
 type PastEdition implements Node & Document {
   title: String!
   locale: String!
   translationKey: String!
   year: String!
   dates: String
+  photos: [PastEditionPhotos]
   body: RichText
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
+}
+
+input PastEditionPhotosFilter {
+  image: ImageFilter
+  caption: StringFilter
+  credit: StringFilter
 }
 
 input PastEditionFilter {
@@ -432,6 +445,7 @@ input PastEditionFilter {
   translationKey: StringFilter
   year: StringFilter
   dates: StringFilter
+  photos: PastEditionPhotosFilter
   body: RichTextFilter
 }
 
@@ -636,12 +650,19 @@ input SupportInfoMutation {
   donationText: String
 }
 
+input PastEditionPhotosMutation {
+  image: String
+  caption: String
+  credit: String
+}
+
 input PastEditionMutation {
   title: String
   locale: String
   translationKey: String
   year: String
   dates: String
+  photos: [PastEditionPhotosMutation]
   body: RichText
 }
 

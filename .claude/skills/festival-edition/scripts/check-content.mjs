@@ -40,8 +40,10 @@ for (const c of fs.readdirSync(contentDir, { withFileTypes: true })) {
       else keys[locale].set(key, id);
       const title = data.name ?? data.title;
       if (!title) errors.push(`${id}: name/title missing`);
-      for (const field of ['image', 'photo']) {
-        const url = data[field];
+      const images = [['image', data.image], ['photo', data.photo],
+        ...(data.photos ?? []).map((p) => ['photos', p?.image]),
+        ...(data.sponsors ?? []).map((s) => ['sponsors', s?.logo])];
+      for (const [field, url] of images) {
         if (!url || /^https?:/.test(url)) continue;
         const file = findPublic(url);
         if (!file) errors.push(`${id}: ${field} not found: ${url}`);

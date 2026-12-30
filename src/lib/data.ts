@@ -96,12 +96,19 @@ export interface CmsSupportInfo {
   donationText?: string;
 }
 
+export interface CmsEditionPhoto {
+  image: string;
+  caption?: string;
+  credit?: string;
+}
+
 export interface CmsPastEdition {
   title: string;
   locale: string;
   translationKey: string;
   year: number;
   dates?: string;
+  photos: CmsEditionPhoto[];
   body: string; // MDX body (isBody)
 }
 
@@ -310,11 +317,22 @@ export async function getPastEditions(locale: string): Promise<CmsPastEdition[]>
     translationKey: (data.translationKey as string) || '',
     year: Number(data.year),
     dates: (data.dates as string) || undefined,
+    photos: Array.isArray(data.photos)
+      ? (data.photos as CmsEditionPhoto[]).filter((p) => p?.image)
+      : [],
     body: content.trim(),
   }));
 
+  // Liste vide dans une langue : on reprend les photos de l'autre, sans leurs légendes non traduites.
+  const withPhotos = (e: CmsPastEdition): CmsPastEdition => {
+    if (e.photos.length > 0) return e;
+    const other = editions.find((o) => o.translationKey === e.translationKey && o.photos.length > 0);
+    return { ...e, photos: (other?.photos ?? []).map(({ image, credit }) => ({ image, credit })) };
+  };
+
   return editions
     .filter(e => e.locale === locale)
+    .map(withPhotos)
     .sort((a, b) => b.year - a.year);
 }
 

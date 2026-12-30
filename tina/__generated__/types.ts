@@ -633,6 +633,13 @@ export type SupportInfoConnection = Connection & {
   edges?: Maybe<Array<Maybe<SupportInfoConnectionEdges>>>;
 };
 
+export type PastEditionPhotos = {
+  __typename?: 'PastEditionPhotos';
+  image?: Maybe<Scalars['String']['output']>;
+  caption?: Maybe<Scalars['String']['output']>;
+  credit?: Maybe<Scalars['String']['output']>;
+};
+
 export type PastEdition = Node & Document & {
   __typename?: 'PastEdition';
   title: Scalars['String']['output'];
@@ -640,10 +647,17 @@ export type PastEdition = Node & Document & {
   translationKey: Scalars['String']['output'];
   year: Scalars['String']['output'];
   dates?: Maybe<Scalars['String']['output']>;
+  photos?: Maybe<Array<Maybe<PastEditionPhotos>>>;
   body?: Maybe<Scalars['RichText']['output']>;
   id: Scalars['ID']['output'];
   _sys: SystemInfo;
   _values: Scalars['JSON']['output'];
+};
+
+export type PastEditionPhotosFilter = {
+  image?: InputMaybe<ImageFilter>;
+  caption?: InputMaybe<StringFilter>;
+  credit?: InputMaybe<StringFilter>;
 };
 
 export type PastEditionFilter = {
@@ -652,6 +666,7 @@ export type PastEditionFilter = {
   translationKey?: InputMaybe<StringFilter>;
   year?: InputMaybe<StringFilter>;
   dates?: InputMaybe<StringFilter>;
+  photos?: InputMaybe<PastEditionPhotosFilter>;
   body?: InputMaybe<RichTextFilter>;
 };
 
@@ -1004,12 +1019,19 @@ export type SupportInfoMutation = {
   donationText?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type PastEditionPhotosMutation = {
+  image?: InputMaybe<Scalars['String']['input']>;
+  caption?: InputMaybe<Scalars['String']['input']>;
+  credit?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type PastEditionMutation = {
   title?: InputMaybe<Scalars['String']['input']>;
   locale?: InputMaybe<Scalars['String']['input']>;
   translationKey?: InputMaybe<Scalars['String']['input']>;
   year?: InputMaybe<Scalars['String']['input']>;
   dates?: InputMaybe<Scalars['String']['input']>;
+  photos?: InputMaybe<Array<InputMaybe<PastEditionPhotosMutation>>>;
   body?: InputMaybe<Scalars['RichText']['input']>;
 };
 
@@ -1046,7 +1068,7 @@ export type ContactInfoPartsFragment = { __typename: 'ContactInfo', title: strin
 
 export type SupportInfoPartsFragment = { __typename: 'SupportInfo', title: string, locale: string, translationKey: string, subtitle: string | null, membershipUrl: string | null, donationUrl: string | null, membershipTitle: string | null, membershipText: string | null, donationTitle: string | null, donationText: string | null };
 
-export type PastEditionPartsFragment = { __typename: 'PastEdition', title: string, locale: string, translationKey: string, year: string, dates: string | null, body: TinaMarkdownContent | null };
+export type PastEditionPartsFragment = { __typename: 'PastEdition', title: string, locale: string, translationKey: string, year: string, dates: string | null, body: TinaMarkdownContent | null, photos: Array<{ __typename: 'PastEditionPhotos', image: string | null, caption: string | null, credit: string | null } | null> | null };
 
 export type SponsorsInfoPartsFragment = { __typename: 'SponsorsInfo', title: string, locale: string, translationKey: string, sectionTitle: string | null, subtitle: string | null, ctaTitle: string | null, ctaText: string | null, email: string | null, sponsors: Array<{ __typename: 'SponsorsInfoSponsors', name: string, logo: string | null, url: string | null, description: string | null } | null> | null };
 
@@ -1188,7 +1210,7 @@ export type PastEditionQueryVariables = Exact<{
 }>;
 
 
-export type PastEditionQuery = { pastEdition: { __typename: 'PastEdition', id: string, title: string, locale: string, translationKey: string, year: string, dates: string | null, body: TinaMarkdownContent | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } };
+export type PastEditionQuery = { pastEdition: { __typename: 'PastEdition', id: string, title: string, locale: string, translationKey: string, year: string, dates: string | null, body: TinaMarkdownContent | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, photos: Array<{ __typename: 'PastEditionPhotos', image: string | null, caption: string | null, credit: string | null } | null> | null } };
 
 export type PastEditionConnectionQueryVariables = Exact<{
   before?: string | null | undefined;
@@ -1200,7 +1222,7 @@ export type PastEditionConnectionQueryVariables = Exact<{
 }>;
 
 
-export type PastEditionConnectionQuery = { pastEditionConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'PastEdition', id: string, title: string, locale: string, translationKey: string, year: string, dates: string | null, body: TinaMarkdownContent | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
+export type PastEditionConnectionQuery = { pastEditionConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'PastEdition', id: string, title: string, locale: string, translationKey: string, year: string, dates: string | null, body: TinaMarkdownContent | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, photos: Array<{ __typename: 'PastEditionPhotos', image: string | null, caption: string | null, credit: string | null } | null> | null } | null } | null> | null } };
 
 export type SponsorsInfoQueryVariables = Exact<{
   relativePath: string;
@@ -1329,6 +1351,12 @@ export const PastEditionPartsFragmentDoc = gql`
   translationKey
   year
   dates
+  photos {
+    __typename
+    image
+    caption
+    credit
+  }
   body
 }
     `;
@@ -1969,7 +1997,7 @@ export const ExperimentalGetTinaClient = () =>
   getSdk(
     generateRequester(
       createClient({
-        url: "http://localhost:4001/graphql",
+        url: "https://content.tinajs.io/4.2/content/406dd4fa-a226-4261-a62a-82c3f213d9cc/github/main",
         queries,
       })
     )

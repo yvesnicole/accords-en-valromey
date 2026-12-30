@@ -4,13 +4,19 @@ interface Props {
   eyebrow: string;
   title: string;
   note: string;
-  ratio?: 'portrait' | 'poster';
+  ratio?: 'portrait' | 'poster' | 'wide';
 }
 
 const { eyebrow, title, note, ratio = 'portrait' } = Astro.props;
+
+const ratios = {
+  portrait: 'aspect-[4/5]',
+  poster: 'aspect-[1/1.414]',
+  wide: 'aspect-square md:aspect-[5/2]',
+};
 ---
 
-<div class={`relative bg-[#1A1A1A] rounded-card overflow-hidden ${ratio === 'poster' ? 'aspect-[1/1.414]' : 'aspect-[4/5]'}`}>
+<div class={`relative bg-[#1A1A1A] rounded-card overflow-hidden ${ratios[ratio]}`}>
   <div class="absolute inset-4 border border-sage/40 flex flex-col items-center justify-center text-center px-6">
     <img src="/images/logo/logo2_White.png" alt="" class="h-14 w-auto opacity-80 mb-8" />
     <p class="font-sans text-xs uppercase tracking-[0.25em] text-sage">{eyebrow}</p>

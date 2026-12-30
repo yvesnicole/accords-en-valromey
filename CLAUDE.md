@@ -53,7 +53,7 @@ Both are set as Netlify environment variables (Site settings → Environment var
 | `ticketInfo` | `src/content/ticket-info/{fr,en}/*.mdx` | title, locale, translationKey, sectionTitle, sectionSubtitle, discountText, email, cards (repeater: title + text) |
 | `contactInfo` | `src/content/contact-info/{fr,en}/*.mdx` | title, locale, translationKey, email, address, phone, mapEmbedUrl, facebookUrl, instagramUrl |
 | `supportInfo` | `src/content/support-info/{fr,en}/*.mdx` | title, locale, translationKey, subtitle, membershipUrl, donationUrl, membershipTitle, membershipText, donationTitle, donationText |
-| `pastEdition` | `src/content/past-editions/{fr,en}/*.mdx` | title, locale, translationKey, year, dates, body (rich-text, isBody) |
+| `pastEdition` | `src/content/past-editions/{fr,en}/*.mdx` | title, locale, translationKey, year, dates, photos (repeater: image, caption, credit; an empty EN list reuses the FR photos), body (rich-text, isBody) |
 | `sponsorsInfo` | `src/content/sponsors/{fr,en}/*.mdx` | title, locale, translationKey, sectionTitle, subtitle, sponsors (repeater: name, logo, url, description), ctaTitle, ctaText, email |
 
 The displayed edition and the ticketing switch are in `src/data/edition.ts`.
