@@ -12,7 +12,7 @@ const locales = {
 };
 
 export default defineConfig({
-  site: 'https://accordsenvalromey.fr',
+  site: 'https://accordsenvalromey.com',
   output: 'static',
   trailingSlash: 'always',
   build: {
