@@ -53,7 +53,6 @@ function translateSlug(slug: string, from: 'fr' | 'en', to: 'fr' | 'en'): string
       '/contact/': '/contact/',
       '/soutenir/': '/support-us/',
       '/editions-precedentes/': '/past-editions/',
-      '/sponsors/': '/sponsors/',
     },
     en: {
       '/the-festival/': '/le-festival/',
@@ -63,7 +62,6 @@ function translateSlug(slug: string, from: 'fr' | 'en', to: 'fr' | 'en'): string
       '/contact/': '/contact/',
       '/support-us/': '/soutenir/',
       '/past-editions/': '/editions-precedentes/',
-      '/sponsors/': '/sponsors/',
     },
   };
 

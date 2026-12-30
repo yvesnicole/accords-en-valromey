@@ -481,7 +481,7 @@ export default defineConfig({
       },
       {
         name: 'sponsorsInfo',
-        label: 'Sponsors',
+        label: 'Partenaires',
         path: 'src/content/sponsors',
         format: 'mdx',
         fields: [
@@ -493,9 +493,9 @@ export default defineConfig({
           {
             type: 'object',
             name: 'sponsors',
-            label: 'Sponsors',
+            label: 'Partenaires',
             list: true,
-            ui: { itemProps: (item) => ({ label: item?.name || 'Sponsor' }) },
+            ui: { itemProps: (item) => ({ label: item?.name || 'Partenaire' }) },
             fields: [
               { type: 'string', name: 'name', label: 'Nom', required: true },
               { type: 'image', name: 'logo', label: 'Logo' },
@@ -503,8 +503,8 @@ export default defineConfig({
               { type: 'string', name: 'description', label: 'Description', ui: { component: 'textarea' } },
             ],
           },
-          { type: 'string', name: 'ctaTitle', label: 'Titre « Devenir sponsor »' },
-          { type: 'string', name: 'ctaText', label: 'Texte « Devenir sponsor »', ui: { component: 'textarea' } },
+          { type: 'string', name: 'ctaTitle', label: 'Titre « Devenir partenaire »' },
+          { type: 'string', name: 'ctaText', label: 'Texte « Devenir partenaire »', ui: { component: 'textarea' } },
           { type: 'string', name: 'email', label: 'Email de contact' },
         ],
       },

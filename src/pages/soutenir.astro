@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionTitle from '../components/ui/SectionTitle.astro';
 import Card from '../components/ui/Card.astro';
+import PartnersSection from '../components/sponsors/PartnersSection.astro';
 import Button from '../components/ui/Button.astro';
 import { useTranslations } from '../i18n/utils';
 import { getSupportInfo } from '../lib/data';
@@ -11,7 +12,7 @@ const t = useTranslations(locale);
 const support = await getSupportInfo(locale);
 ---
 
-<BaseLayout title="Nous Soutenir — Accords en Valromey" description="Soutenez le festival Accords en Valromey">
+<BaseLayout title="Nous soutenir et partenaires — Accords en Valromey" description="Adhésion, dons et partenaires du festival Accords en Valromey">
   <section class="relative h-64 md:h-80 overflow-hidden">
     <div class="absolute inset-0 bg-[#1A1A1A]/40 z-10"></div>
     <img
@@ -20,7 +21,7 @@ const support = await getSupportInfo(locale);
       class="absolute inset-0 w-full h-full object-cover"
     />
     <div class="relative z-20 flex items-center justify-center h-full">
-      <h1 class="font-serif text-4xl md:text-5xl font-bold text-contrast">Nous Soutenir</h1>
+      <h1 class="font-serif text-4xl md:text-5xl font-bold text-contrast text-center px-6">Nous soutenir et partenaires</h1>
     </div>
   </section>
 
@@ -50,4 +51,6 @@ const support = await getSupportInfo(locale);
       </Card>
     </div>
   </section>
+
+  <PartnersSection locale={locale} />
 </BaseLayout>

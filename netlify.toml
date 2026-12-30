@@ -10,6 +10,17 @@
   NODE_VERSION = "22"
   NODE_OPTIONS = "--max-old-space-size=4096"
 
+# Page Sponsors fusionnée avec Nous soutenir
+[[redirects]]
+  from = "/sponsors/*"
+  to = "/soutenir/#partenaires"
+  status = 301
+
+[[redirects]]
+  from = "/en/sponsors/*"
+  to = "/en/support-us/#partenaires"
+  status = 301
+
 # Astro hashed assets — cache forever
 [[headers]]
   for = "/_astro/*"

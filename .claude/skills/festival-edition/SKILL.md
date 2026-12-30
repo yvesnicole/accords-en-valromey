@@ -26,7 +26,7 @@ Sync with `origin/main` (editors commit there through TinaCMS). Ask for what is 
 | Prices (both languages, three tiers) | `src/data/pricing.ts`; the home pages use tiers 0-2 |
 | Ticketing event | `BASE` in `src/components/tickets/HelloAssoWidget.astro`; a concert's `helloAssoLink` overrides the ticket page |
 | Membership and donation links | `src/content/support-info/{fr,en}/soutenir.mdx` |
-| Sponsors | `src/content/sponsors/{fr,en}/sponsors.mdx` |
+| Partners (shown on `/soutenir/`) | `src/content/sponsors/{fr,en}/sponsors.mdx` |
 | Ticket conditions | `src/content/ticket-info/{fr,en}/billetterie.mdx` |
 
 ## Rules of this codebase

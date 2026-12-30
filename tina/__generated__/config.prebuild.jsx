@@ -477,7 +477,7 @@ var config_default = defineConfig({
       },
       {
         name: "sponsorsInfo",
-        label: "Sponsors",
+        label: "Partenaires",
         path: "src/content/sponsors",
         format: "mdx",
         fields: [
@@ -489,9 +489,9 @@ var config_default = defineConfig({
           {
             type: "object",
             name: "sponsors",
-            label: "Sponsors",
+            label: "Partenaires",
             list: true,
-            ui: { itemProps: (item) => ({ label: item?.name || "Sponsor" }) },
+            ui: { itemProps: (item) => ({ label: item?.name || "Partenaire" }) },
             fields: [
               { type: "string", name: "name", label: "Nom", required: true },
               { type: "image", name: "logo", label: "Logo" },
@@ -499,8 +499,8 @@ var config_default = defineConfig({
               { type: "string", name: "description", label: "Description", ui: { component: "textarea" } }
             ]
           },
-          { type: "string", name: "ctaTitle", label: "Titre \xAB Devenir sponsor \xBB" },
-          { type: "string", name: "ctaText", label: "Texte \xAB Devenir sponsor \xBB", ui: { component: "textarea" } },
+          { type: "string", name: "ctaTitle", label: "Titre \xAB Devenir partenaire \xBB" },
+          { type: "string", name: "ctaText", label: "Texte \xAB Devenir partenaire \xBB", ui: { component: "textarea" } },
           { type: "string", name: "email", label: "Email de contact" }
         ]
       }

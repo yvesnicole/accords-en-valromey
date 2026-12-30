@@ -108,7 +108,6 @@ const homepage = await getHomepage('fr');
 | `/contact/` | `/en/contact/` |
 | `/soutenir/` | `/en/support-us/` |
 | `/editions-precedentes/` | `/en/past-editions/` |
-| `/sponsors/` | `/en/sponsors/` |
 
 ## Design System
 

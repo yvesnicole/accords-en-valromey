@@ -14,8 +14,8 @@ const info = await getSponsorsInfo(locale);
 const email = info?.email || 'contact@accordsenvalromey.com';
 ---
 
-<section class="max-w-7xl mx-auto px-6 py-16">
-  <SectionTitle title={info?.sectionTitle || t('nav.sponsors')} subtitle={info?.subtitle} />
+<section id="partenaires" class="max-w-7xl mx-auto px-6 py-16 scroll-mt-16">
+  <SectionTitle title={info?.sectionTitle || t('sponsors.title')} subtitle={info?.subtitle} />
   <div class="flex flex-wrap justify-center gap-8 mt-10">
     {(info?.sponsors || []).map((sponsor) => (
       <div class="w-full sm:w-80 bg-contrast rounded-card overflow-hidden">
