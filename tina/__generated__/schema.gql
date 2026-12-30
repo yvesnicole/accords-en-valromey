@@ -5,6 +5,9 @@ scalar Reference
 """"""
 scalar JSON
 
+"""A rich-text document, renderable by TinaMarkdown"""
+scalar RichText
+
 type SystemInfo {
   filename: String!
   title: String
@@ -116,7 +119,7 @@ type Concert implements Node & Document {
   date: String!
   locale: String!
   translationKey: String!
-  program: JSON!
+  program: RichText!
   description: String
   image: String
   helloAssoLink: String
@@ -189,7 +192,7 @@ type Musician implements Node & Document {
   photo: String!
   photoCredit: String
   editions: [String]
-  bio: JSON!
+  bio: RichText!
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
@@ -224,7 +227,7 @@ type Festival implements Node & Document {
   subtitle: String
   image: String
   imageCaption: String
-  body: JSON!
+  body: RichText!
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
@@ -417,7 +420,7 @@ type PastEdition implements Node & Document {
   translationKey: String!
   year: String!
   dates: String
-  body: JSON
+  body: RichText
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
@@ -551,7 +554,7 @@ input ConcertMutation {
   date: String
   locale: String
   translationKey: String
-  program: JSON
+  program: RichText
   description: String
   image: String
   helloAssoLink: String
@@ -568,7 +571,7 @@ input MusicianMutation {
   photo: String
   photoCredit: String
   editions: [String]
-  bio: JSON
+  bio: RichText
 }
 
 input FestivalMutation {
@@ -578,7 +581,7 @@ input FestivalMutation {
   subtitle: String
   image: String
   imageCaption: String
-  body: JSON
+  body: RichText
 }
 
 input HomepageMutation {
@@ -639,7 +642,7 @@ input PastEditionMutation {
   translationKey: String
   year: String
   dates: String
-  body: JSON
+  body: RichText
 }
 
 input SponsorsInfoSponsorsMutation {

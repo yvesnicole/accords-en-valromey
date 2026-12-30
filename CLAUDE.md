@@ -8,7 +8,7 @@
 | Layer | Tech | Version |
 |-------|------|---------|
 | SSG | Astro | 5.x |
-| CMS | TinaCMS | 3.8+ (vanilla-JS bridge, no React) |
+| CMS | TinaCMS | 3.15+ (TinaCloud login requires 3.12+; `react` 18 pinned for the admin only) |
 | Styling | Tailwind CSS | v4 (via `@tailwindcss/vite`) |
 | i18n | astro-i18n-aut | 0.7.x (SSG-only) |
 | Deploy | Netlify | Auto-deploy on push to `main` |
