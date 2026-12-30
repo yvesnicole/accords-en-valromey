@@ -1,0 +1,55 @@
+---
+import SectionTitle from '../ui/SectionTitle.astro';
+import Button from '../ui/Button.astro';
+import { useTranslations } from '../../i18n/utils';
+import { getSponsorsInfo } from '../../lib/data';
+
+interface Props {
+  locale: 'fr' | 'en';
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const info = await getSponsorsInfo(locale);
+const email = info?.email || 'contact@accordsenvalromey.com';
+---
+
+<section class="max-w-7xl mx-auto px-6 py-16">
+  <SectionTitle title={info?.sectionTitle || t('nav.sponsors')} subtitle={info?.subtitle} />
+  <div class="flex flex-wrap justify-center gap-8 mt-10">
+    {(info?.sponsors || []).map((sponsor) => (
+      <div class="w-full sm:w-80 bg-contrast rounded-card overflow-hidden">
+        {sponsor.logo ? (
+          <div class="h-44 flex items-center justify-center p-8">
+            <img src={sponsor.logo} alt={sponsor.name} class="max-h-full max-w-full object-contain" />
+          </div>
+        ) : (
+          <div class="h-44 bg-[#1A1A1A] p-4">
+            <div class="h-full border border-sage/40 flex items-center justify-center px-4">
+              <p class="font-serif text-3xl text-contrast text-center">{sponsor.name}</p>
+            </div>
+          </div>
+        )}
+        <div class="p-6 text-center">
+          {sponsor.logo && <h3 class="font-serif text-xl font-semibold text-[#1A1A1A] mb-2">{sponsor.name}</h3>}
+          {sponsor.description && <p class="font-sans text-gray-700 leading-relaxed">{sponsor.description}</p>}
+          {sponsor.url && (
+            <a href={sponsor.url} target="_blank" rel="noopener noreferrer" class="inline-block mt-4 font-sans text-sm font-semibold text-[#1A1A1A] underline">
+              {t('sponsors.visit')}
+            </a>
+          )}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<section class="max-w-4xl mx-auto px-6 pb-16">
+  <div class="bg-[#1A1A1A] rounded-card p-4">
+  <div class="border border-sage/40 px-6 py-14 text-center">
+    <h2 class="font-serif text-3xl font-bold text-contrast mb-6">{info?.ctaTitle || t('sponsors.become')}</h2>
+    {info?.ctaText && <p class="font-sans text-lg text-gray-300 leading-relaxed max-w-xl mx-auto mb-8">{info.ctaText}</p>}
+    <Button href={`mailto:${email}`}>{t('sponsors.contact')}</Button>
+  </div>
+  </div>
+</section>

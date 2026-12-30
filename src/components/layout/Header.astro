@@ -12,6 +12,8 @@ const navLinks = [
   { href: locale === 'fr' ? '/programmation/' : '/en/program/', label: t('nav.program') },
   { href: locale === 'fr' ? '/musiciens/' : '/en/musicians/', label: t('nav.musicians') },
   { href: locale === 'fr' ? '/billetterie/' : '/en/tickets/', label: t('nav.tickets') },
+  { href: locale === 'fr' ? '/editions-precedentes/' : '/en/past-editions/', label: t('nav.past') },
+  { href: locale === 'fr' ? '/sponsors/' : '/en/sponsors/', label: t('nav.sponsors') },
   { href: locale === 'fr' ? '/soutenir/' : '/en/support-us/', label: t('nav.support') },
   { href: locale === 'fr' ? '/contact/' : '/en/contact/', label: t('nav.contact') },
 ];
@@ -27,11 +29,11 @@ const navLinks = [
       />
     </a>
     <!-- Desktop nav -->
-    <div class="hidden lg:flex items-center gap-6">
+    <div class="hidden xl:flex items-center gap-5">
       {navLinks.map((link) => (
         <a
           href={link.href}
-          class="font-sans text-sm text-gray-700 hover:text-[#1A1A1A] transition-colors"
+          class="font-sans text-sm whitespace-nowrap text-gray-700 hover:text-[#1A1A1A] transition-colors"
         >
           {link.label}
         </a>
@@ -40,7 +42,7 @@ const navLinks = [
       <AdminButton />
     </div>
     <!-- Burger button -->
-    <button id="burger-btn" class="lg:hidden p-2" aria-label="Menu">
+    <button id="burger-btn" class="xl:hidden p-2" aria-label="Menu">
       <svg id="burger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
       </svg>
@@ -50,7 +52,7 @@ const navLinks = [
     </button>
   </nav>
   <!-- Mobile menu -->
-  <div id="mobile-menu" class="hidden lg:hidden bg-ivory border-t border-gray-200/50">
+  <div id="mobile-menu" class="hidden xl:hidden bg-ivory border-t border-gray-200/50">
     <div class="px-6 py-4 flex flex-col gap-3">
       {navLinks.map((link) => (
         <a

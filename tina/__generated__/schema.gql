@@ -68,6 +68,10 @@ type Query {
   contactInfoConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: ContactInfoFilter): ContactInfoConnection!
   supportInfo(relativePath: String): SupportInfo!
   supportInfoConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: SupportInfoFilter): SupportInfoConnection!
+  pastEdition(relativePath: String): PastEdition!
+  pastEditionConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: PastEditionFilter): PastEditionConnection!
+  sponsorsInfo(relativePath: String): SponsorsInfo!
+  sponsorsInfoConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: SponsorsInfoFilter): SponsorsInfoConnection!
 }
 
 input DocumentFilter {
@@ -78,6 +82,8 @@ input DocumentFilter {
   ticketInfo: TicketInfoFilter
   contactInfo: ContactInfoFilter
   supportInfo: SupportInfoFilter
+  pastEdition: PastEditionFilter
+  sponsorsInfo: SponsorsInfoFilter
 }
 
 type DocumentConnectionEdges {
@@ -103,7 +109,7 @@ type Collection {
   documents(before: String, after: String, first: Float, last: Float, sort: String, filter: DocumentFilter, folder: String): DocumentConnection!
 }
 
-union DocumentNode = Concert | Musician | Festival | Homepage | TicketInfo | ContactInfo | SupportInfo | Folder
+union DocumentNode = Concert | Musician | Festival | Homepage | TicketInfo | ContactInfo | SupportInfo | PastEdition | SponsorsInfo | Folder
 
 type Concert implements Node & Document {
   title: String!
@@ -182,6 +188,7 @@ type Musician implements Node & Document {
   instrument: String!
   photo: String!
   photoCredit: String
+  editions: [String]
   bio: JSON!
   id: ID!
   _sys: SystemInfo!
@@ -195,6 +202,7 @@ input MusicianFilter {
   instrument: StringFilter
   photo: ImageFilter
   photoCredit: StringFilter
+  editions: StringFilter
   bio: RichTextFilter
 }
 
@@ -403,6 +411,90 @@ type SupportInfoConnection implements Connection {
   edges: [SupportInfoConnectionEdges]
 }
 
+type PastEdition implements Node & Document {
+  title: String!
+  locale: String!
+  translationKey: String!
+  year: String!
+  dates: String
+  body: JSON
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
+input PastEditionFilter {
+  title: StringFilter
+  locale: StringFilter
+  translationKey: StringFilter
+  year: StringFilter
+  dates: StringFilter
+  body: RichTextFilter
+}
+
+type PastEditionConnectionEdges {
+  cursor: String!
+  node: PastEdition
+}
+
+type PastEditionConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [PastEditionConnectionEdges]
+}
+
+type SponsorsInfoSponsors {
+  name: String!
+  logo: String
+  url: String
+  description: String
+}
+
+type SponsorsInfo implements Node & Document {
+  title: String!
+  locale: String!
+  translationKey: String!
+  sectionTitle: String
+  subtitle: String
+  sponsors: [SponsorsInfoSponsors]
+  ctaTitle: String
+  ctaText: String
+  email: String
+  id: ID!
+  _sys: SystemInfo!
+  _values: JSON!
+}
+
+input SponsorsInfoSponsorsFilter {
+  name: StringFilter
+  logo: ImageFilter
+  url: StringFilter
+  description: StringFilter
+}
+
+input SponsorsInfoFilter {
+  title: StringFilter
+  locale: StringFilter
+  translationKey: StringFilter
+  sectionTitle: StringFilter
+  subtitle: StringFilter
+  sponsors: SponsorsInfoSponsorsFilter
+  ctaTitle: StringFilter
+  ctaText: StringFilter
+  email: StringFilter
+}
+
+type SponsorsInfoConnectionEdges {
+  cursor: String!
+  node: SponsorsInfo
+}
+
+type SponsorsInfoConnection implements Connection {
+  pageInfo: PageInfo!
+  totalCount: Float!
+  edges: [SponsorsInfoConnectionEdges]
+}
+
 type Mutation {
   addPendingDocument(collection: String!, relativePath: String!, template: String): DocumentNode!
   updateDocument(collection: String, relativePath: String!, params: DocumentUpdateMutation!): DocumentNode!
@@ -423,6 +515,10 @@ type Mutation {
   createContactInfo(relativePath: String!, params: ContactInfoMutation!): ContactInfo!
   updateSupportInfo(relativePath: String!, params: SupportInfoMutation!): SupportInfo!
   createSupportInfo(relativePath: String!, params: SupportInfoMutation!): SupportInfo!
+  updatePastEdition(relativePath: String!, params: PastEditionMutation!): PastEdition!
+  createPastEdition(relativePath: String!, params: PastEditionMutation!): PastEdition!
+  updateSponsorsInfo(relativePath: String!, params: SponsorsInfoMutation!): SponsorsInfo!
+  createSponsorsInfo(relativePath: String!, params: SponsorsInfoMutation!): SponsorsInfo!
 }
 
 input DocumentUpdateMutation {
@@ -433,6 +529,8 @@ input DocumentUpdateMutation {
   ticketInfo: TicketInfoMutation
   contactInfo: ContactInfoMutation
   supportInfo: SupportInfoMutation
+  pastEdition: PastEditionMutation
+  sponsorsInfo: SponsorsInfoMutation
   relativePath: String
 }
 
@@ -444,6 +542,8 @@ input DocumentMutation {
   ticketInfo: TicketInfoMutation
   contactInfo: ContactInfoMutation
   supportInfo: SupportInfoMutation
+  pastEdition: PastEditionMutation
+  sponsorsInfo: SponsorsInfoMutation
 }
 
 input ConcertMutation {
@@ -467,6 +567,7 @@ input MusicianMutation {
   instrument: String
   photo: String
   photoCredit: String
+  editions: [String]
   bio: JSON
 }
 
@@ -530,6 +631,34 @@ input SupportInfoMutation {
   membershipText: String
   donationTitle: String
   donationText: String
+}
+
+input PastEditionMutation {
+  title: String
+  locale: String
+  translationKey: String
+  year: String
+  dates: String
+  body: JSON
+}
+
+input SponsorsInfoSponsorsMutation {
+  name: String
+  logo: String
+  url: String
+  description: String
+}
+
+input SponsorsInfoMutation {
+  title: String
+  locale: String
+  translationKey: String
+  sectionTitle: String
+  subtitle: String
+  sponsors: [SponsorsInfoSponsorsMutation]
+  ctaTitle: String
+  ctaText: String
+  email: String
 }
 
 schema {

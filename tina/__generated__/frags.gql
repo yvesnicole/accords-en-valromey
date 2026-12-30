@@ -21,6 +21,7 @@ fragment MusicianParts on Musician {
   instrument
   photo
   photoCredit
+  editions
   bio
 }
 
@@ -88,4 +89,33 @@ fragment SupportInfoParts on SupportInfo {
   membershipText
   donationTitle
   donationText
+}
+
+fragment PastEditionParts on PastEdition {
+  __typename
+  title
+  locale
+  translationKey
+  year
+  dates
+  body
+}
+
+fragment SponsorsInfoParts on SponsorsInfo {
+  __typename
+  title
+  locale
+  translationKey
+  sectionTitle
+  subtitle
+  sponsors {
+    __typename
+    name
+    logo
+    url
+    description
+  }
+  ctaTitle
+  ctaText
+  email
 }

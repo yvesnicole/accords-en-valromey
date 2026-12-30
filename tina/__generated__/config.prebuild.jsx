@@ -138,6 +138,13 @@ var config_default = defineConfig({
             label: "Cr\xE9dit photo"
           },
           {
+            type: "string",
+            name: "editions",
+            label: "\xC9ditions du festival",
+            list: true,
+            description: "Ann\xE9e(s) de participation, ex : 2026. Laisser vide pour l'\xE9dition en cours."
+          },
+          {
             type: "rich-text",
             name: "bio",
             label: "Biographie",
@@ -244,7 +251,7 @@ var config_default = defineConfig({
             type: "string",
             name: "introDescription",
             label: "Description introduction",
-            description: "Texte d'introduction du festival sur la page d'accueil",
+            description: "Laisser une ligne vide entre deux paragraphes. Le premier est affich\xE9 en plus grand.",
             ui: { component: "textarea" }
           },
           {
@@ -446,6 +453,55 @@ var config_default = defineConfig({
             label: "Texte carte don",
             ui: { component: "textarea" }
           }
+        ]
+      },
+      {
+        name: "pastEdition",
+        label: "\xC9ditions pr\xE9c\xE9dentes",
+        path: "src/content/past-editions",
+        format: "mdx",
+        fields: [
+          { type: "string", name: "title", label: "Titre", isTitle: true, required: true },
+          { type: "string", name: "locale", label: "Langue", required: true, options: ["fr", "en"] },
+          { type: "string", name: "translationKey", label: "Cl\xE9 de traduction", required: true },
+          {
+            type: "string",
+            name: "year",
+            label: "Ann\xE9e",
+            required: true,
+            description: "Les concerts et musiciens de cette ann\xE9e sont repris automatiquement."
+          },
+          { type: "string", name: "dates", label: "Dates et lieu" },
+          { type: "rich-text", name: "body", label: "Bilan", isBody: true }
+        ]
+      },
+      {
+        name: "sponsorsInfo",
+        label: "Sponsors",
+        path: "src/content/sponsors",
+        format: "mdx",
+        fields: [
+          { type: "string", name: "title", label: "Titre", isTitle: true, required: true },
+          { type: "string", name: "locale", label: "Langue", required: true, options: ["fr", "en"] },
+          { type: "string", name: "translationKey", label: "Cl\xE9 de traduction", required: true },
+          { type: "string", name: "sectionTitle", label: "Titre de section" },
+          { type: "string", name: "subtitle", label: "Sous-titre", ui: { component: "textarea" } },
+          {
+            type: "object",
+            name: "sponsors",
+            label: "Sponsors",
+            list: true,
+            ui: { itemProps: (item) => ({ label: item?.name || "Sponsor" }) },
+            fields: [
+              { type: "string", name: "name", label: "Nom", required: true },
+              { type: "image", name: "logo", label: "Logo" },
+              { type: "string", name: "url", label: "Site web" },
+              { type: "string", name: "description", label: "Description", ui: { component: "textarea" } }
+            ]
+          },
+          { type: "string", name: "ctaTitle", label: "Titre \xAB Devenir sponsor \xBB" },
+          { type: "string", name: "ctaText", label: "Texte \xAB Devenir sponsor \xBB", ui: { component: "textarea" } },
+          { type: "string", name: "email", label: "Email de contact" }
         ]
       }
     ]

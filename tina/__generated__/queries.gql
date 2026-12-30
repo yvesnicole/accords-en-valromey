@@ -382,3 +382,113 @@ query supportInfoConnection($before: String, $after: String, $first: Float, $las
     }
   }
 }
+
+query pastEdition($relativePath: String!) {
+  pastEdition(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...PastEditionParts
+  }
+}
+
+query pastEditionConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: PastEditionFilter) {
+  pastEditionConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...PastEditionParts
+      }
+    }
+  }
+}
+
+query sponsorsInfo($relativePath: String!) {
+  sponsorsInfo(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...SponsorsInfoParts
+  }
+}
+
+query sponsorsInfoConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: SponsorsInfoFilter) {
+  sponsorsInfoConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...SponsorsInfoParts
+      }
+    }
+  }
+}

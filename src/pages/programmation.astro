@@ -2,13 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionTitle from '../components/ui/SectionTitle.astro';
 import ConcertCarousel from '../components/concerts/ConcertCarousel.astro';
+import ComingSoonGrid from '../components/editions/ComingSoonGrid.astro';
+import { CURRENT_EDITION } from '../data/edition';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
 import { getConcerts } from '../lib/data';
 import { mapConcertToProps } from '../lib/utils';
 
 const locale = getLangFromUrl(Astro.url) as 'fr' | 'en';
 const t = useTranslations(locale);
-const rawConcerts = await getConcerts(locale);
+const rawConcerts = await getConcerts(locale, CURRENT_EDITION);
 const concerts = await Promise.all(rawConcerts.map(c => mapConcertToProps(c, locale)));
 ---
 
@@ -27,18 +29,13 @@ const concerts = await Promise.all(rawConcerts.map(c => mapConcertToProps(c, loc
 
   <section class="max-w-7xl mx-auto px-6 py-section">
     <SectionTitle
-      title="Les Concerts"
-      subtitle="Trois concerts exceptionnels dans l'écrin de l'église de Champagne, tous à 19h00 du 20 au 22 août 2026."
+      title={`Édition ${CURRENT_EDITION}`}
+      subtitle={concerts.length > 0 ? "Cliquez sur une affiche pour en savoir plus." : "Programmation en cours : les concerts et leurs dates seront annoncés prochainement."}
     />
-    <p class="max-w-3xl mx-auto font-sans text-lg text-gray-700 leading-relaxed text-center mb-12">
-      Découvrez notre programmation qui mêle grands classiques, œuvres moins connues et un projet de recherche consacré à la compositrice oubliée Alice Lesur, à qui nous rendons hommage cette année. Cliquez sur une affiche pour en savoir plus.
-    </p>
     {concerts.length > 0 ? (
       <ConcertCarousel concerts={concerts} />
     ) : (
-      <p class="text-center text-gray-500 py-section">
-        Aucun concert annoncé pour le moment.
-      </p>
+      <ComingSoonGrid kind="concert" locale="fr" />
     )}
   </section>
 </BaseLayout>

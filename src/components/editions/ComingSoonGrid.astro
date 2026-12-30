@@ -1,0 +1,33 @@
+---
+import ComingSoonFrame from './ComingSoonFrame.astro';
+import Button from '../ui/Button.astro';
+import { useTranslations } from '../../i18n/utils';
+import { CURRENT_EDITION } from '../../data/edition';
+
+interface Props {
+  kind: 'concert' | 'musician';
+  locale: 'fr' | 'en';
+}
+
+const { kind, locale } = Astro.props;
+const t = useTranslations(locale);
+const count = kind === 'concert' ? 3 : 6;
+---
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+  {Array.from({ length: count }, (_, i) => (
+    <div class={i > 0 && kind === 'musician' ? 'hidden sm:block' : i === 2 ? 'sm:hidden lg:block' : ''}>
+      <ComingSoonFrame
+        eyebrow={`${t('edition.label')} ${CURRENT_EDITION}`}
+        title={t(kind === 'concert' ? 'edition.concert' : 'edition.artist')}
+        note={t('edition.inProgress')}
+        ratio={kind === 'concert' ? 'poster' : 'portrait'}
+      />
+    </div>
+  ))}
+</div>
+<div class="text-center mt-12">
+  <Button href={locale === 'fr' ? '/editions-precedentes/' : '/en/past-editions/'} variant="outline">
+    {t('edition.seePast')} →
+  </Button>
+</div>

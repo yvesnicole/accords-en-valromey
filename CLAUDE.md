@@ -47,12 +47,16 @@ Both are set as Netlify environment variables (Site settings → Environment var
 | Collection | Path | Fields |
 |---|---|---|
 | `concert` | `src/content/concerts/{fr,en}/*.mdx` | title, date, locale, translationKey, program (rich-text, isBody), description, image, helloAssoLink, mapsLink, mapsLabel, ticketLabel |
-| `musician` | `src/content/musicians/{fr,en}/*.mdx` | name, locale, translationKey, instrument, photo, photoCredit, bio (rich-text, isBody) |
+| `musician` | `src/content/musicians/{fr,en}/*.mdx` | name, locale, translationKey, instrument, photo, photoCredit, editions (list of years), bio (rich-text, isBody) |
 | `festival` | `src/content/festival/{fr,en}/*.mdx` | title, locale, translationKey, subtitle, image, imageCaption, body (rich-text, isBody) |
 | `homepage` | `src/content/homepage/{fr,en}/*.mdx` | title, locale, translationKey, heroTitle, heroSubtitle, introTitle, introDescription, nextConcertCtaLabel |
 | `ticketInfo` | `src/content/ticket-info/{fr,en}/*.mdx` | title, locale, translationKey, sectionTitle, sectionSubtitle, discountText, email, cards (repeater: title + text) |
 | `contactInfo` | `src/content/contact-info/{fr,en}/*.mdx` | title, locale, translationKey, email, address, phone, mapEmbedUrl, facebookUrl, instagramUrl |
 | `supportInfo` | `src/content/support-info/{fr,en}/*.mdx` | title, locale, translationKey, subtitle, membershipUrl, donationUrl, membershipTitle, membershipText, donationTitle, donationText |
+| `pastEdition` | `src/content/past-editions/{fr,en}/*.mdx` | title, locale, translationKey, year, dates, body (rich-text, isBody) |
+| `sponsorsInfo` | `src/content/sponsors/{fr,en}/*.mdx` | title, locale, translationKey, sectionTitle, subtitle, sponsors (repeater: name, logo, url, description), ctaTitle, ctaText, email |
+
+The displayed edition and the ticketing switch are in `src/data/edition.ts`.
 
 ### Bilingual Content Pattern
 
@@ -103,6 +107,8 @@ const homepage = await getHomepage('fr');
 | `/billetterie/` | `/en/tickets/` |
 | `/contact/` | `/en/contact/` |
 | `/soutenir/` | `/en/support-us/` |
+| `/editions-precedentes/` | `/en/past-editions/` |
+| `/sponsors/` | `/en/sponsors/` |
 
 ## Design System
 

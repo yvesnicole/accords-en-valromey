@@ -1,32 +1,60 @@
 ---
+import Button from '../ui/Button.astro';
+import { renderMarkdown } from '../../lib/utils';
+import { useTranslations } from '../../i18n/utils';
+
 interface Props {
   title: string;
-  description: string;
+  description: string; // une ligne vide sépare deux paragraphes ; le premier sert de chapeau
   ctaLabel: string;
   ctaHref: string;
+  locale: 'fr' | 'en';
 }
 
-const { title, description, ctaLabel, ctaHref } = Astro.props;
+const { title, description, ctaLabel, ctaHref, locale } = Astro.props;
+const t = useTranslations(locale);
+const html = await renderMarkdown(description);
+const highlights = [
+  { title: t('home.point1.title'), text: t('home.point1.text') },
+  { title: t('home.point2.title'), text: t('home.point2.text') },
+  { title: t('home.point3.title'), text: t('home.point3.text') },
+];
 ---
 
-<section class="max-w-7xl mx-auto px-6 py-section">
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<section class="max-w-7xl mx-auto px-6 py-20">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
     <div>
-      <h2 class="font-serif text-4xl font-bold text-[#1A1A1A] mb-6">{title}</h2>
-      <p class="font-sans text-lg text-gray-700 leading-relaxed mb-8">{description}</p>
-      <a
-        href={ctaHref}
-        class="inline-flex items-center justify-center px-6 py-3 border border-gray-300 rounded-card font-semibold text-sm text-gray-700 hover:border-sage hover:text-[#1A1A1A] transition-colors"
-      >
-        {ctaLabel} →
-      </a>
+      <h2 class="font-serif text-4xl font-bold text-[#1A1A1A]">{title}</h2>
+      <span class="block w-16 h-1 bg-sage mt-5 mb-8" aria-hidden="true"></span>
+      <div class="intro font-sans text-gray-700 leading-relaxed" set:html={html} />
+      <div class="mt-10">
+        <Button href={ctaHref} variant="outline">{ctaLabel} →</Button>
+      </div>
     </div>
     <div class="rounded-card overflow-hidden">
       <img
         src="/images/scenery/eglise.jpg"
-        alt="Église de Champagne"
-        class="w-full h-80 object-cover"
+        alt={locale === 'fr' ? 'Église de Champagne' : 'Champagne church'}
+        class="w-full h-80 lg:h-[34rem] object-cover"
       />
     </div>
   </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mt-20">
+    {highlights.map((point) => (
+      <div class="border-t border-[#1A1A1A]/20 pt-6">
+        <h3 class="font-serif text-xl font-semibold text-[#1A1A1A] mb-3">{point.title}</h3>
+        <p class="font-sans text-gray-700 leading-relaxed">{point.text}</p>
+      </div>
+    ))}
+  </div>
 </section>
+
+<style>
+  .intro :global(p + p) { margin-top: 1.25rem; }
+  .intro :global(p:first-child) {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: #1A1A1A;
+  }
+</style>

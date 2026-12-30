@@ -1,0 +1,21 @@
+---
+// Cadre noir affiché à la place d'une photo ou d'une affiche non encore annoncée.
+interface Props {
+  eyebrow: string;
+  title: string;
+  note: string;
+  ratio?: 'portrait' | 'poster';
+}
+
+const { eyebrow, title, note, ratio = 'portrait' } = Astro.props;
+---
+
+<div class={`relative bg-[#1A1A1A] rounded-card overflow-hidden ${ratio === 'poster' ? 'aspect-[1/1.414]' : 'aspect-[4/5]'}`}>
+  <div class="absolute inset-4 border border-sage/40 flex flex-col items-center justify-center text-center px-6">
+    <img src="/images/logo/logo2_White.png" alt="" class="h-14 w-auto opacity-80 mb-8" />
+    <p class="font-sans text-xs uppercase tracking-[0.25em] text-sage">{eyebrow}</p>
+    <p class="font-serif text-2xl text-contrast mt-4 leading-snug">{title}</p>
+    <span class="block w-10 h-px bg-sage/60 my-5" aria-hidden="true"></span>
+    <p class="font-sans text-sm text-gray-300">{note}</p>
+  </div>
+</div>

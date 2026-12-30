@@ -1,0 +1,24 @@
+---
+import SectionTitle from '../ui/SectionTitle.astro';
+import ComingSoonFrame from '../editions/ComingSoonFrame.astro';
+import { useTranslations } from '../../i18n/utils';
+import { CURRENT_EDITION } from '../../data/edition';
+
+interface Props {
+  locale: 'fr' | 'en';
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section class="max-w-7xl mx-auto px-6 py-16">
+  <SectionTitle title={`${t('nav.tickets')} ${CURRENT_EDITION}`} subtitle={t('tickets.closed')} />
+  <div class="max-w-sm mx-auto mt-8">
+    <ComingSoonFrame
+      eyebrow={`${t('edition.label')} ${CURRENT_EDITION}`}
+      title={t('tickets.soon')}
+      note={t('edition.inProgress')}
+    />
+  </div>
+</section>

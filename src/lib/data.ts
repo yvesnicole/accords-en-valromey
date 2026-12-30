@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { fileURLToPath } from 'node:url';
+import { CURRENT_EDITION } from '../data/edition';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, '../..');
@@ -23,6 +24,7 @@ export interface CmsConcert {
 }
 
 export interface CmsMusician {
+  editions: string[]; // vide = édition en cours
   name: string;
   locale: string;
   translationKey: string;
@@ -94,6 +96,34 @@ export interface CmsSupportInfo {
   donationText?: string;
 }
 
+export interface CmsPastEdition {
+  title: string;
+  locale: string;
+  translationKey: string;
+  year: number;
+  dates?: string;
+  body: string; // MDX body (isBody)
+}
+
+export interface CmsSponsor {
+  name: string;
+  logo?: string;
+  url?: string;
+  description?: string;
+}
+
+export interface CmsSponsorsInfo {
+  title: string;
+  locale: string;
+  translationKey: string;
+  sectionTitle?: string;
+  subtitle?: string;
+  sponsors: CmsSponsor[];
+  ctaTitle?: string;
+  ctaText?: string;
+  email?: string;
+}
+
 // ── Helpers ─────────────────────────────────────────────────────────────────
 
 function readMdxFiles(collectionPath: string): { data: Record<string, unknown>; content: string; filePath: string }[] {
@@ -121,7 +151,8 @@ function readMdxFiles(collectionPath: string): { data: Record<string, unknown>; 
 
 // ── Concert ─────────────────────────────────────────────────────────────────
 
-export async function getConcerts(locale?: string): Promise<CmsConcert[]> {
+/** `year` limits the result to one edition, based on the concert date. */
+export async function getConcerts(locale?: string, year?: number): Promise<CmsConcert[]> {
   const files = readMdxFiles('src/content/concerts');
 
   const concerts: CmsConcert[] = files.map(({ data, content }) => ({
@@ -140,6 +171,7 @@ export async function getConcerts(locale?: string): Promise<CmsConcert[]> {
 
   return concerts
     .filter(c => !locale || c.locale === locale)
+    .filter(c => !year || new Date(c.date).getUTCFullYear() === year)
     .sort((a, b) => new Date(a.date).valueOf() - new Date(b.date).valueOf());
 }
 
@@ -150,7 +182,8 @@ export async function getConcert(translationKey: string, locale: string): Promis
 
 // ── Musician ────────────────────────────────────────────────────────────────
 
-export async function getMusicians(locale?: string): Promise<CmsMusician[]> {
+/** `year` limits the result to one edition. A musician without editions belongs to the current one. */
+export async function getMusicians(locale?: string, year?: number): Promise<CmsMusician[]> {
   const files = readMdxFiles('src/content/musicians');
 
   const musicians: CmsMusician[] = files.map(({ data, content }) => ({
@@ -161,9 +194,12 @@ export async function getMusicians(locale?: string): Promise<CmsMusician[]> {
     photo: (data.photo as string) || '',
     photoCredit: (data.photoCredit as string) || undefined,
     bio: content.trim(),
+    editions: Array.isArray(data.editions) ? data.editions.map(String) : [],
   }));
 
-  return musicians.filter(m => !locale || m.locale === locale);
+  return musicians
+    .filter(m => !locale || m.locale === locale)
+    .filter(m => !year || (m.editions.length ? m.editions : [String(CURRENT_EDITION)]).includes(String(year)));
 }
 
 // ── Festival ────────────────────────────────────────────────────────────────
@@ -261,4 +297,43 @@ export async function getSupportInfo(locale: string): Promise<CmsSupportInfo | n
   }));
 
   return supportInfos.find(s => s.translationKey === 'soutenir' && s.locale === locale) ?? null;
+}
+
+// ── PastEdition ─────────────────────────────────────────────────────────────
+
+export async function getPastEditions(locale: string): Promise<CmsPastEdition[]> {
+  const files = readMdxFiles('src/content/past-editions');
+
+  const editions: CmsPastEdition[] = files.map(({ data, content }) => ({
+    title: (data.title as string) || '',
+    locale: (data.locale as string) || 'fr',
+    translationKey: (data.translationKey as string) || '',
+    year: Number(data.year),
+    dates: (data.dates as string) || undefined,
+    body: content.trim(),
+  }));
+
+  return editions
+    .filter(e => e.locale === locale)
+    .sort((a, b) => b.year - a.year);
+}
+
+// ── SponsorsInfo ────────────────────────────────────────────────────────────
+
+export async function getSponsorsInfo(locale: string): Promise<CmsSponsorsInfo | null> {
+  const files = readMdxFiles('src/content/sponsors');
+
+  const infos: CmsSponsorsInfo[] = files.map(({ data }) => ({
+    title: (data.title as string) || '',
+    locale: (data.locale as string) || 'fr',
+    translationKey: (data.translationKey as string) || '',
+    sectionTitle: (data.sectionTitle as string) || undefined,
+    subtitle: (data.subtitle as string) || undefined,
+    sponsors: Array.isArray(data.sponsors) ? (data.sponsors as CmsSponsor[]) : [],
+    ctaTitle: (data.ctaTitle as string) || undefined,
+    ctaText: (data.ctaText as string) || undefined,
+    email: (data.email as string) || undefined,
+  }));
+
+  return infos.find(s => s.locale === locale) ?? null;
 }

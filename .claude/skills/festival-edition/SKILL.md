@@ -7,7 +7,7 @@ description: Use when preparing a new festival year or changing its concerts, mu
 
 Edition data lives in CMS content AND in hardcoded page text. Changing only the MDX leaves old dates online.
 
-Start and finish with `node .claude/skills/festival-edition/scripts/check-content.mjs 2027` (the target year). It reports FR/EN gaps, missing or heavy images, wrong-domain emails, and lines in `src/` that mention another year (musician biographies excluded).
+Start and finish with `node .claude/skills/festival-edition/scripts/check-content.mjs 2027` (the target year). It reports FR/EN gaps, missing or heavy images, wrong-domain emails, and lines in `src/` that mention another year (biographies, concerts and past editions excluded).
 
 It cannot see outdated text without a year. Also search `src/` for departed musicians, last year's composers, and "cette année" / "this year". Done means: 0 errors, and each remaining warning reviewed.
 
@@ -20,17 +20,21 @@ Sync with `origin/main` (editors commit there through TinaCMS). Ask for what is 
 | Item | Where |
 |---|---|
 | Concerts | `src/content/concerts/{fr,en}/<key>.mdx` |
-| Musicians | `src/content/musicians/{fr,en}/<key>.mdx` (every file is displayed) |
+| Musicians | `src/content/musicians/{fr,en}/<key>.mdx` (filtered by `editions`) |
 | Dates, names, composers in intro | `src/content/homepage/{fr/accueil,en/home}.mdx`, and fallbacks in `src/pages/index.astro`, `src/pages/en/index.astro` |
 | Programme page: dates, number of concerts, Alice Lesur paragraph | `src/pages/programmation.astro`, `src/pages/en/program.astro` |
 | Prices (both languages, three tiers) | `src/data/pricing.ts`; the home pages use tiers 0-2 |
 | Ticketing event | `BASE` in `src/components/tickets/HelloAssoWidget.astro`; a concert's `helloAssoLink` overrides the ticket page |
 | Membership and donation links | `src/content/support-info/{fr,en}/soutenir.mdx` |
+| Sponsors | `src/content/sponsors/{fr,en}/sponsors.mdx` |
 | Ticket conditions | `src/content/ticket-info/{fr,en}/billetterie.mdx` |
 
 ## Rules of this codebase
 
-- **Past concerts:** `getConcerts()` has no year filter and the home page shows `concerts[0]`, the oldest. Leaving last year's files makes a past concert the "next concert". Ask the user: delete the old files (git keeps them) or add an edition filter in `src/lib/data.ts`. During the festival, the opening concert stays "next" unless the code compares dates and the site is rebuilt.
+- **Editions:** `CURRENT_EDITION` in `src/data/edition.ts` selects what home, programme and musicians show. Concerts belong to the year of their `date`; musicians to the years in `editions` (empty = current edition). While the current edition has none, black "coming soon" frames appear; adding the first one replaces ALL frames of that page, so publish the line-up together. Never delete past content: `/editions-precedentes/` displays it.
+- **Changing year:** set `editions` on every musician that has none, add `src/content/past-editions/{fr,en}/edition-<year>.mdx` (year, dates, review), then bump `CURRENT_EDITION`. A returning musician gets both years.
+- **Ticketing:** `TICKETING_OPEN` in `src/data/edition.ts` hides prices and the HelloAsso widget. Set it to `true` only after updating `BASE` and the prices.
+- **Next concert:** the home page shows the first concert of the edition, even after it has taken place, unless the code compares dates and the site is rebuilt.
 - **Pairs:** each item has one FR and one EN file with the same ASCII `translationKey`. Name new files after the key. Identify existing ones by frontmatter, not filename: `mariam-chitanava.mdx` holds another musician.
 - **Times:** write the local time with a `Z` (`2027-08-20T19:00:00.000Z` = 19:00 in Champagne). Netlify formats in UTC; a local build needs `TZ=UTC` or it shows 21:00.
 - **Images:** in `public/images/`, lowercase ASCII names, no spaces, under 500 KB. They are served as is, with no optimisation: `sips -Z 1600 -s format jpeg -s formatOptions 75 in.jpg --out out.jpg`.

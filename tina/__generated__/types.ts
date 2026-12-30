@@ -96,6 +96,10 @@ export type Query = {
   contactInfoConnection: ContactInfoConnection;
   supportInfo: SupportInfo;
   supportInfoConnection: SupportInfoConnection;
+  pastEdition: PastEdition;
+  pastEditionConnection: PastEditionConnection;
+  sponsorsInfo: SponsorsInfo;
+  sponsorsInfoConnection: SponsorsInfoConnection;
 };
 
 
@@ -224,6 +228,36 @@ export type QuerySupportInfoConnectionArgs = {
   filter?: InputMaybe<SupportInfoFilter>;
 };
 
+
+export type QueryPastEditionArgs = {
+  relativePath?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QueryPastEditionConnectionArgs = {
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Float']['input']>;
+  last?: InputMaybe<Scalars['Float']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<PastEditionFilter>;
+};
+
+
+export type QuerySponsorsInfoArgs = {
+  relativePath?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type QuerySponsorsInfoConnectionArgs = {
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Float']['input']>;
+  last?: InputMaybe<Scalars['Float']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<SponsorsInfoFilter>;
+};
+
 export type DocumentFilter = {
   concert?: InputMaybe<ConcertFilter>;
   musician?: InputMaybe<MusicianFilter>;
@@ -232,6 +266,8 @@ export type DocumentFilter = {
   ticketInfo?: InputMaybe<TicketInfoFilter>;
   contactInfo?: InputMaybe<ContactInfoFilter>;
   supportInfo?: InputMaybe<SupportInfoFilter>;
+  pastEdition?: InputMaybe<PastEditionFilter>;
+  sponsorsInfo?: InputMaybe<SponsorsInfoFilter>;
 };
 
 export type DocumentConnectionEdges = {
@@ -271,7 +307,7 @@ export type CollectionDocumentsArgs = {
   folder?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type DocumentNode = Concert | Musician | Festival | Homepage | TicketInfo | ContactInfo | SupportInfo | Folder;
+export type DocumentNode = Concert | Musician | Festival | Homepage | TicketInfo | ContactInfo | SupportInfo | PastEdition | SponsorsInfo | Folder;
 
 export type Concert = Node & Document & {
   __typename?: 'Concert';
@@ -354,6 +390,7 @@ export type Musician = Node & Document & {
   instrument: Scalars['String']['output'];
   photo: Scalars['String']['output'];
   photoCredit?: Maybe<Scalars['String']['output']>;
+  editions?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
   bio: Scalars['JSON']['output'];
   id: Scalars['ID']['output'];
   _sys: SystemInfo;
@@ -367,6 +404,7 @@ export type MusicianFilter = {
   instrument?: InputMaybe<StringFilter>;
   photo?: InputMaybe<ImageFilter>;
   photoCredit?: InputMaybe<StringFilter>;
+  editions?: InputMaybe<StringFilter>;
   bio?: InputMaybe<RichTextFilter>;
 };
 
@@ -593,6 +631,97 @@ export type SupportInfoConnection = Connection & {
   edges?: Maybe<Array<Maybe<SupportInfoConnectionEdges>>>;
 };
 
+export type PastEdition = Node & Document & {
+  __typename?: 'PastEdition';
+  title: Scalars['String']['output'];
+  locale: Scalars['String']['output'];
+  translationKey: Scalars['String']['output'];
+  year: Scalars['String']['output'];
+  dates?: Maybe<Scalars['String']['output']>;
+  body?: Maybe<Scalars['JSON']['output']>;
+  id: Scalars['ID']['output'];
+  _sys: SystemInfo;
+  _values: Scalars['JSON']['output'];
+};
+
+export type PastEditionFilter = {
+  title?: InputMaybe<StringFilter>;
+  locale?: InputMaybe<StringFilter>;
+  translationKey?: InputMaybe<StringFilter>;
+  year?: InputMaybe<StringFilter>;
+  dates?: InputMaybe<StringFilter>;
+  body?: InputMaybe<RichTextFilter>;
+};
+
+export type PastEditionConnectionEdges = {
+  __typename?: 'PastEditionConnectionEdges';
+  cursor: Scalars['String']['output'];
+  node?: Maybe<PastEdition>;
+};
+
+export type PastEditionConnection = Connection & {
+  __typename?: 'PastEditionConnection';
+  pageInfo: PageInfo;
+  totalCount: Scalars['Float']['output'];
+  edges?: Maybe<Array<Maybe<PastEditionConnectionEdges>>>;
+};
+
+export type SponsorsInfoSponsors = {
+  __typename?: 'SponsorsInfoSponsors';
+  name: Scalars['String']['output'];
+  logo?: Maybe<Scalars['String']['output']>;
+  url?: Maybe<Scalars['String']['output']>;
+  description?: Maybe<Scalars['String']['output']>;
+};
+
+export type SponsorsInfo = Node & Document & {
+  __typename?: 'SponsorsInfo';
+  title: Scalars['String']['output'];
+  locale: Scalars['String']['output'];
+  translationKey: Scalars['String']['output'];
+  sectionTitle?: Maybe<Scalars['String']['output']>;
+  subtitle?: Maybe<Scalars['String']['output']>;
+  sponsors?: Maybe<Array<Maybe<SponsorsInfoSponsors>>>;
+  ctaTitle?: Maybe<Scalars['String']['output']>;
+  ctaText?: Maybe<Scalars['String']['output']>;
+  email?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  _sys: SystemInfo;
+  _values: Scalars['JSON']['output'];
+};
+
+export type SponsorsInfoSponsorsFilter = {
+  name?: InputMaybe<StringFilter>;
+  logo?: InputMaybe<ImageFilter>;
+  url?: InputMaybe<StringFilter>;
+  description?: InputMaybe<StringFilter>;
+};
+
+export type SponsorsInfoFilter = {
+  title?: InputMaybe<StringFilter>;
+  locale?: InputMaybe<StringFilter>;
+  translationKey?: InputMaybe<StringFilter>;
+  sectionTitle?: InputMaybe<StringFilter>;
+  subtitle?: InputMaybe<StringFilter>;
+  sponsors?: InputMaybe<SponsorsInfoSponsorsFilter>;
+  ctaTitle?: InputMaybe<StringFilter>;
+  ctaText?: InputMaybe<StringFilter>;
+  email?: InputMaybe<StringFilter>;
+};
+
+export type SponsorsInfoConnectionEdges = {
+  __typename?: 'SponsorsInfoConnectionEdges';
+  cursor: Scalars['String']['output'];
+  node?: Maybe<SponsorsInfo>;
+};
+
+export type SponsorsInfoConnection = Connection & {
+  __typename?: 'SponsorsInfoConnection';
+  pageInfo: PageInfo;
+  totalCount: Scalars['Float']['output'];
+  edges?: Maybe<Array<Maybe<SponsorsInfoConnectionEdges>>>;
+};
+
 export type Mutation = {
   __typename?: 'Mutation';
   addPendingDocument: DocumentNode;
@@ -614,6 +743,10 @@ export type Mutation = {
   createContactInfo: ContactInfo;
   updateSupportInfo: SupportInfo;
   createSupportInfo: SupportInfo;
+  updatePastEdition: PastEdition;
+  createPastEdition: PastEdition;
+  updateSponsorsInfo: SponsorsInfo;
+  createSponsorsInfo: SponsorsInfo;
 };
 
 
@@ -733,6 +866,30 @@ export type MutationCreateSupportInfoArgs = {
   params: SupportInfoMutation;
 };
 
+
+export type MutationUpdatePastEditionArgs = {
+  relativePath: Scalars['String']['input'];
+  params: PastEditionMutation;
+};
+
+
+export type MutationCreatePastEditionArgs = {
+  relativePath: Scalars['String']['input'];
+  params: PastEditionMutation;
+};
+
+
+export type MutationUpdateSponsorsInfoArgs = {
+  relativePath: Scalars['String']['input'];
+  params: SponsorsInfoMutation;
+};
+
+
+export type MutationCreateSponsorsInfoArgs = {
+  relativePath: Scalars['String']['input'];
+  params: SponsorsInfoMutation;
+};
+
 export type DocumentUpdateMutation = {
   concert?: InputMaybe<ConcertMutation>;
   musician?: InputMaybe<MusicianMutation>;
@@ -741,6 +898,8 @@ export type DocumentUpdateMutation = {
   ticketInfo?: InputMaybe<TicketInfoMutation>;
   contactInfo?: InputMaybe<ContactInfoMutation>;
   supportInfo?: InputMaybe<SupportInfoMutation>;
+  pastEdition?: InputMaybe<PastEditionMutation>;
+  sponsorsInfo?: InputMaybe<SponsorsInfoMutation>;
   relativePath?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -752,6 +911,8 @@ export type DocumentMutation = {
   ticketInfo?: InputMaybe<TicketInfoMutation>;
   contactInfo?: InputMaybe<ContactInfoMutation>;
   supportInfo?: InputMaybe<SupportInfoMutation>;
+  pastEdition?: InputMaybe<PastEditionMutation>;
+  sponsorsInfo?: InputMaybe<SponsorsInfoMutation>;
 };
 
 export type ConcertMutation = {
@@ -775,6 +936,7 @@ export type MusicianMutation = {
   instrument?: InputMaybe<Scalars['String']['input']>;
   photo?: InputMaybe<Scalars['String']['input']>;
   photoCredit?: InputMaybe<Scalars['String']['input']>;
+  editions?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   bio?: InputMaybe<Scalars['JSON']['input']>;
 };
 
@@ -840,9 +1002,37 @@ export type SupportInfoMutation = {
   donationText?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type PastEditionMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  locale?: InputMaybe<Scalars['String']['input']>;
+  translationKey?: InputMaybe<Scalars['String']['input']>;
+  year?: InputMaybe<Scalars['String']['input']>;
+  dates?: InputMaybe<Scalars['String']['input']>;
+  body?: InputMaybe<Scalars['JSON']['input']>;
+};
+
+export type SponsorsInfoSponsorsMutation = {
+  name?: InputMaybe<Scalars['String']['input']>;
+  logo?: InputMaybe<Scalars['String']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type SponsorsInfoMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  locale?: InputMaybe<Scalars['String']['input']>;
+  translationKey?: InputMaybe<Scalars['String']['input']>;
+  sectionTitle?: InputMaybe<Scalars['String']['input']>;
+  subtitle?: InputMaybe<Scalars['String']['input']>;
+  sponsors?: InputMaybe<Array<InputMaybe<SponsorsInfoSponsorsMutation>>>;
+  ctaTitle?: InputMaybe<Scalars['String']['input']>;
+  ctaText?: InputMaybe<Scalars['String']['input']>;
+  email?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type ConcertPartsFragment = { __typename: 'Concert', title: string, date: string, locale: string, translationKey: string, program: any, description?: string | null, image?: string | null, helloAssoLink?: string | null, mapsLink?: string | null, mapsLabel?: string | null, ticketLabel?: string | null };
 
-export type MusicianPartsFragment = { __typename: 'Musician', name: string, locale: string, translationKey: string, instrument: string, photo: string, photoCredit?: string | null, bio: any };
+export type MusicianPartsFragment = { __typename: 'Musician', name: string, locale: string, translationKey: string, instrument: string, photo: string, photoCredit?: string | null, editions?: Array<string | null> | null, bio: any };
 
 export type FestivalPartsFragment = { __typename: 'Festival', title: string, locale: string, translationKey: string, subtitle?: string | null, image?: string | null, imageCaption?: string | null, body: any };
 
@@ -853,6 +1043,10 @@ export type TicketInfoPartsFragment = { __typename: 'TicketInfo', title: string,
 export type ContactInfoPartsFragment = { __typename: 'ContactInfo', title: string, locale: string, translationKey: string, email?: string | null, address?: string | null, phone?: string | null, mapEmbedUrl?: string | null, facebookUrl?: string | null, instagramUrl?: string | null };
 
 export type SupportInfoPartsFragment = { __typename: 'SupportInfo', title: string, locale: string, translationKey: string, subtitle?: string | null, membershipUrl?: string | null, donationUrl?: string | null, membershipTitle?: string | null, membershipText?: string | null, donationTitle?: string | null, donationText?: string | null };
+
+export type PastEditionPartsFragment = { __typename: 'PastEdition', title: string, locale: string, translationKey: string, year: string, dates?: string | null, body?: any | null };
+
+export type SponsorsInfoPartsFragment = { __typename: 'SponsorsInfo', title: string, locale: string, translationKey: string, sectionTitle?: string | null, subtitle?: string | null, ctaTitle?: string | null, ctaText?: string | null, email?: string | null, sponsors?: Array<{ __typename: 'SponsorsInfoSponsors', name: string, logo?: string | null, url?: string | null, description?: string | null } | null> | null };
 
 export type ConcertQueryVariables = Exact<{
   relativePath: Scalars['String']['input'];
@@ -878,7 +1072,7 @@ export type MusicianQueryVariables = Exact<{
 }>;
 
 
-export type MusicianQuery = { __typename?: 'Query', musician: { __typename: 'Musician', id: string, name: string, locale: string, translationKey: string, instrument: string, photo: string, photoCredit?: string | null, bio: any, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } };
+export type MusicianQuery = { __typename?: 'Query', musician: { __typename: 'Musician', id: string, name: string, locale: string, translationKey: string, instrument: string, photo: string, photoCredit?: string | null, editions?: Array<string | null> | null, bio: any, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } };
 
 export type MusicianConnectionQueryVariables = Exact<{
   before?: InputMaybe<Scalars['String']['input']>;
@@ -890,7 +1084,7 @@ export type MusicianConnectionQueryVariables = Exact<{
 }>;
 
 
-export type MusicianConnectionQuery = { __typename?: 'Query', musicianConnection: { __typename?: 'MusicianConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'MusicianConnectionEdges', cursor: string, node?: { __typename: 'Musician', id: string, name: string, locale: string, translationKey: string, instrument: string, photo: string, photoCredit?: string | null, bio: any, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
+export type MusicianConnectionQuery = { __typename?: 'Query', musicianConnection: { __typename?: 'MusicianConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'MusicianConnectionEdges', cursor: string, node?: { __typename: 'Musician', id: string, name: string, locale: string, translationKey: string, instrument: string, photo: string, photoCredit?: string | null, editions?: Array<string | null> | null, bio: any, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
 
 export type FestivalQueryVariables = Exact<{
   relativePath: Scalars['String']['input'];
@@ -987,6 +1181,44 @@ export type SupportInfoConnectionQueryVariables = Exact<{
 
 export type SupportInfoConnectionQuery = { __typename?: 'Query', supportInfoConnection: { __typename?: 'SupportInfoConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'SupportInfoConnectionEdges', cursor: string, node?: { __typename: 'SupportInfo', id: string, title: string, locale: string, translationKey: string, subtitle?: string | null, membershipUrl?: string | null, donationUrl?: string | null, membershipTitle?: string | null, membershipText?: string | null, donationTitle?: string | null, donationText?: string | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
 
+export type PastEditionQueryVariables = Exact<{
+  relativePath: Scalars['String']['input'];
+}>;
+
+
+export type PastEditionQuery = { __typename?: 'Query', pastEdition: { __typename: 'PastEdition', id: string, title: string, locale: string, translationKey: string, year: string, dates?: string | null, body?: any | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } };
+
+export type PastEditionConnectionQueryVariables = Exact<{
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Float']['input']>;
+  last?: InputMaybe<Scalars['Float']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<PastEditionFilter>;
+}>;
+
+
+export type PastEditionConnectionQuery = { __typename?: 'Query', pastEditionConnection: { __typename?: 'PastEditionConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'PastEditionConnectionEdges', cursor: string, node?: { __typename: 'PastEdition', id: string, title: string, locale: string, translationKey: string, year: string, dates?: string | null, body?: any | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
+
+export type SponsorsInfoQueryVariables = Exact<{
+  relativePath: Scalars['String']['input'];
+}>;
+
+
+export type SponsorsInfoQuery = { __typename?: 'Query', sponsorsInfo: { __typename: 'SponsorsInfo', id: string, title: string, locale: string, translationKey: string, sectionTitle?: string | null, subtitle?: string | null, ctaTitle?: string | null, ctaText?: string | null, email?: string | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, sponsors?: Array<{ __typename: 'SponsorsInfoSponsors', name: string, logo?: string | null, url?: string | null, description?: string | null } | null> | null } };
+
+export type SponsorsInfoConnectionQueryVariables = Exact<{
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Float']['input']>;
+  last?: InputMaybe<Scalars['Float']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<SponsorsInfoFilter>;
+}>;
+
+
+export type SponsorsInfoConnectionQuery = { __typename?: 'Query', sponsorsInfoConnection: { __typename?: 'SponsorsInfoConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'SponsorsInfoConnectionEdges', cursor: string, node?: { __typename: 'SponsorsInfo', id: string, title: string, locale: string, translationKey: string, sectionTitle?: string | null, subtitle?: string | null, ctaTitle?: string | null, ctaText?: string | null, email?: string | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, sponsors?: Array<{ __typename: 'SponsorsInfoSponsors', name: string, logo?: string | null, url?: string | null, description?: string | null } | null> | null } | null } | null> | null } };
+
 export const ConcertPartsFragmentDoc = gql`
     fragment ConcertParts on Concert {
   __typename
@@ -1012,6 +1244,7 @@ export const MusicianPartsFragmentDoc = gql`
   instrument
   photo
   photoCredit
+  editions
   bio
 }
     `;
@@ -1084,6 +1317,37 @@ export const SupportInfoPartsFragmentDoc = gql`
   membershipText
   donationTitle
   donationText
+}
+    `;
+export const PastEditionPartsFragmentDoc = gql`
+    fragment PastEditionParts on PastEdition {
+  __typename
+  title
+  locale
+  translationKey
+  year
+  dates
+  body
+}
+    `;
+export const SponsorsInfoPartsFragmentDoc = gql`
+    fragment SponsorsInfoParts on SponsorsInfo {
+  __typename
+  title
+  locale
+  translationKey
+  sectionTitle
+  subtitle
+  sponsors {
+    __typename
+    name
+    logo
+    url
+    description
+  }
+  ctaTitle
+  ctaText
+  email
 }
     `;
 export const ConcertDocument = gql`
@@ -1485,6 +1749,120 @@ export const SupportInfoConnectionDocument = gql`
   }
 }
     ${SupportInfoPartsFragmentDoc}`;
+export const PastEditionDocument = gql`
+    query pastEdition($relativePath: String!) {
+  pastEdition(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...PastEditionParts
+  }
+}
+    ${PastEditionPartsFragmentDoc}`;
+export const PastEditionConnectionDocument = gql`
+    query pastEditionConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: PastEditionFilter) {
+  pastEditionConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...PastEditionParts
+      }
+    }
+  }
+}
+    ${PastEditionPartsFragmentDoc}`;
+export const SponsorsInfoDocument = gql`
+    query sponsorsInfo($relativePath: String!) {
+  sponsorsInfo(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...SponsorsInfoParts
+  }
+}
+    ${SponsorsInfoPartsFragmentDoc}`;
+export const SponsorsInfoConnectionDocument = gql`
+    query sponsorsInfoConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: SponsorsInfoFilter) {
+  sponsorsInfoConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...SponsorsInfoParts
+      }
+    }
+  }
+}
+    ${SponsorsInfoPartsFragmentDoc}`;
 export type Requester<C= {}> = <R, V>(doc: DocumentNode, vars?: V, options?: C) => Promise<R>
   export function getSdk<C>(requester: Requester<C>) {
     return {
@@ -1529,6 +1907,18 @@ export type Requester<C= {}> = <R, V>(doc: DocumentNode, vars?: V, options?: C) 
       },
     supportInfoConnection(variables?: SupportInfoConnectionQueryVariables, options?: C): Promise<{data: SupportInfoConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: SupportInfoConnectionQueryVariables, query: string}> {
         return requester<{data: SupportInfoConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: SupportInfoConnectionQueryVariables, query: string}, SupportInfoConnectionQueryVariables>(SupportInfoConnectionDocument, variables, options);
+      },
+    pastEdition(variables: PastEditionQueryVariables, options?: C): Promise<{data: PastEditionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PastEditionQueryVariables, query: string}> {
+        return requester<{data: PastEditionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PastEditionQueryVariables, query: string}, PastEditionQueryVariables>(PastEditionDocument, variables, options);
+      },
+    pastEditionConnection(variables?: PastEditionConnectionQueryVariables, options?: C): Promise<{data: PastEditionConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PastEditionConnectionQueryVariables, query: string}> {
+        return requester<{data: PastEditionConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: PastEditionConnectionQueryVariables, query: string}, PastEditionConnectionQueryVariables>(PastEditionConnectionDocument, variables, options);
+      },
+    sponsorsInfo(variables: SponsorsInfoQueryVariables, options?: C): Promise<{data: SponsorsInfoQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: SponsorsInfoQueryVariables, query: string}> {
+        return requester<{data: SponsorsInfoQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: SponsorsInfoQueryVariables, query: string}, SponsorsInfoQueryVariables>(SponsorsInfoDocument, variables, options);
+      },
+    sponsorsInfoConnection(variables?: SponsorsInfoConnectionQueryVariables, options?: C): Promise<{data: SponsorsInfoConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: SponsorsInfoConnectionQueryVariables, query: string}> {
+        return requester<{data: SponsorsInfoConnectionQuery, errors?: { message: string, locations: { line: number, column: number }[], path: string[] }[], variables: SponsorsInfoConnectionQueryVariables, query: string}, SponsorsInfoConnectionQueryVariables>(SponsorsInfoConnectionDocument, variables, options);
       }
     };
   }

@@ -4,8 +4,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionTitle from '../components/ui/SectionTitle.astro';
 import PricingCard from '../components/tickets/PricingCard.astro';
 import HelloAssoWidget from '../components/tickets/HelloAssoWidget.astro';
+import TicketingClosed from '../components/tickets/TicketingClosed.astro';
 import Card from '../components/ui/Card.astro';
 import { useTranslations } from '../i18n/utils';
+import { TICKETING_OPEN } from '../data/edition';
 import { getPricing } from '../data/pricing';
 import { getTicketInfo } from '../lib/data';
 
@@ -28,6 +30,7 @@ const ticketInfo = await getTicketInfo(locale);
     </div>
   </section>
 
+  {TICKETING_OPEN ? (<>
   <section class="max-w-7xl mx-auto px-6 py-section">
     <SectionTitle
       title={ticketInfo?.sectionTitle || 'Tarifs'}
@@ -64,4 +67,7 @@ const ticketInfo = await getTicketInfo(locale);
       ))}
     </div>
   </section>
+  </>) : (
+    <TicketingClosed locale={locale} />
+  )}
 </BaseLayout>

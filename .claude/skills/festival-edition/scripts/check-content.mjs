@@ -67,8 +67,8 @@ for (const f of walk(path.join(root, 'src'))) {
       for (const [, url] of l.matchAll(/['"](\/images\/[^'"]+\.\w+)['"]/g))
         if (!findPublic(url)) warnings.push(`${at}: hardcoded image not found: ${url}`);
     }
-    // Musician biographies legitimately cite many years.
-    if (!year || f.includes(`${path.sep}content${path.sep}musicians${path.sep}`)) return;
+    // Biographies cite many years; concerts and past editions are filtered by year on the site.
+    if (!year || /content[\\/](musicians|concerts|past-editions)[\\/]/.test(f)) return;
     const other = (l.match(/\b20[2-9]\d\b/g) ?? []).filter((y) => y !== year);
     if (other.length) warnings.push(`${at}: mentions ${[...new Set(other)].join(', ')}`);
   });

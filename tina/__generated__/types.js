@@ -30,6 +30,7 @@ export const MusicianPartsFragmentDoc = gql`
   instrument
   photo
   photoCredit
+  editions
   bio
 }
     `;
@@ -102,6 +103,37 @@ export const SupportInfoPartsFragmentDoc = gql`
   membershipText
   donationTitle
   donationText
+}
+    `;
+export const PastEditionPartsFragmentDoc = gql`
+    fragment PastEditionParts on PastEdition {
+  __typename
+  title
+  locale
+  translationKey
+  year
+  dates
+  body
+}
+    `;
+export const SponsorsInfoPartsFragmentDoc = gql`
+    fragment SponsorsInfoParts on SponsorsInfo {
+  __typename
+  title
+  locale
+  translationKey
+  sectionTitle
+  subtitle
+  sponsors {
+    __typename
+    name
+    logo
+    url
+    description
+  }
+  ctaTitle
+  ctaText
+  email
 }
     `;
 export const ConcertDocument = gql`
@@ -503,6 +535,120 @@ export const SupportInfoConnectionDocument = gql`
   }
 }
     ${SupportInfoPartsFragmentDoc}`;
+export const PastEditionDocument = gql`
+    query pastEdition($relativePath: String!) {
+  pastEdition(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...PastEditionParts
+  }
+}
+    ${PastEditionPartsFragmentDoc}`;
+export const PastEditionConnectionDocument = gql`
+    query pastEditionConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: PastEditionFilter) {
+  pastEditionConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...PastEditionParts
+      }
+    }
+  }
+}
+    ${PastEditionPartsFragmentDoc}`;
+export const SponsorsInfoDocument = gql`
+    query sponsorsInfo($relativePath: String!) {
+  sponsorsInfo(relativePath: $relativePath) {
+    ... on Document {
+      _sys {
+        filename
+        basename
+        hasReferences
+        breadcrumbs
+        path
+        relativePath
+        extension
+      }
+      id
+    }
+    ...SponsorsInfoParts
+  }
+}
+    ${SponsorsInfoPartsFragmentDoc}`;
+export const SponsorsInfoConnectionDocument = gql`
+    query sponsorsInfoConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: SponsorsInfoFilter) {
+  sponsorsInfoConnection(
+    before: $before
+    after: $after
+    first: $first
+    last: $last
+    sort: $sort
+    filter: $filter
+  ) {
+    pageInfo {
+      hasPreviousPage
+      hasNextPage
+      startCursor
+      endCursor
+    }
+    totalCount
+    edges {
+      cursor
+      node {
+        ... on Document {
+          _sys {
+            filename
+            basename
+            hasReferences
+            breadcrumbs
+            path
+            relativePath
+            extension
+          }
+          id
+        }
+        ...SponsorsInfoParts
+      }
+    }
+  }
+}
+    ${SponsorsInfoPartsFragmentDoc}`;
 export function getSdk(requester) {
   return {
     concert(variables, options) {
@@ -546,6 +692,18 @@ export function getSdk(requester) {
     },
     supportInfoConnection(variables, options) {
       return requester(SupportInfoConnectionDocument, variables, options);
+    },
+    pastEdition(variables, options) {
+      return requester(PastEditionDocument, variables, options);
+    },
+    pastEditionConnection(variables, options) {
+      return requester(PastEditionConnectionDocument, variables, options);
+    },
+    sponsorsInfo(variables, options) {
+      return requester(SponsorsInfoDocument, variables, options);
+    },
+    sponsorsInfoConnection(variables, options) {
+      return requester(SponsorsInfoConnectionDocument, variables, options);
     }
   };
 }

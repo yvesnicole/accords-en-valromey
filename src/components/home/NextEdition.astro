@@ -1,0 +1,26 @@
+---
+import Button from '../ui/Button.astro';
+import { useTranslations } from '../../i18n/utils';
+import { CURRENT_EDITION } from '../../data/edition';
+
+interface Props {
+  locale: 'fr' | 'en';
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section class="bg-contrast py-16">
+  <div class="max-w-4xl mx-auto px-6">
+    <div class="bg-[#1A1A1A] rounded-card p-4">
+      <div class="border border-sage/40 px-6 py-14 text-center">
+        <p class="font-sans text-xs uppercase tracking-[0.25em] text-sage">{t('edition.inProgress')}</p>
+        <h2 class="font-serif text-4xl font-bold text-contrast mt-4">{t('edition.label')} {CURRENT_EDITION}</h2>
+        <span class="block w-10 h-px bg-sage/60 mx-auto my-6" aria-hidden="true"></span>
+        <p class="font-sans text-lg text-gray-300 leading-relaxed max-w-xl mx-auto mb-8">{t('edition.homeText')}</p>
+        <Button href={locale === 'fr' ? '/editions-precedentes/' : '/en/past-editions/'}>{t('edition.seePast')}</Button>
+      </div>
+    </div>
+  </div>
+</section>

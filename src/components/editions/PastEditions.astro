@@ -1,0 +1,67 @@
+---
+import SectionTitle from '../ui/SectionTitle.astro';
+import MusicianGrid from '../musicians/MusicianGrid.astro';
+import { useTranslations } from '../../i18n/utils';
+import { getConcerts, getMusicians, getPastEditions } from '../../lib/data';
+import { mapConcertToProps, mapMusicianToProps, renderMarkdown } from '../../lib/utils';
+
+interface Props {
+  locale: 'fr' | 'en';
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const editions = await Promise.all((await getPastEditions(locale)).map(async (edition) => ({
+  ...edition,
+  reviewHtml: await renderMarkdown(edition.body),
+  concerts: await Promise.all((await getConcerts(locale, edition.year)).map(async (c) => ({
+    ...(await mapConcertToProps(c, locale)),
+    // Le titre « ## Programme » du contenu est inutile dans ce résumé.
+    programHtml: await renderMarkdown((c.program || '').replace(/^##\s.*$/m, '')),
+  }))),
+  musicians: await Promise.all((await getMusicians(locale, edition.year)).map(async (m) => {
+    const props = mapMusicianToProps(m);
+    return { ...props, biography: await renderMarkdown(props.biography) };
+  })),
+})));
+---
+
+{editions.map((edition) => (
+  <article>
+    <section class="max-w-7xl mx-auto px-6 pt-16 pb-section">
+      <SectionTitle title={edition.title} subtitle={edition.dates} />
+      <div class="review max-w-2xl mx-auto mt-6 font-sans text-lg text-gray-700 leading-relaxed" set:html={edition.reviewHtml} />
+    </section>
+
+    {edition.concerts.length > 0 && (
+      <section class="bg-contrast py-16">
+        <div class="max-w-7xl mx-auto px-6">
+          <h3 class="font-serif text-3xl font-bold text-[#1A1A1A] text-center mb-12">{t('past.concerts')}</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            {edition.concerts.map((concert) => (
+              <div>
+                <img src={concert.poster} alt={concert.title} loading="lazy" class="w-full h-auto rounded-card shadow-sm" />
+                <h4 class="font-serif text-2xl font-semibold text-[#1A1A1A] mt-6">{concert.title}</h4>
+                <p class="font-sans text-sm text-gray-500 mt-1 mb-4">{concert.date}</p>
+                <div class="program font-sans text-sm text-gray-700 leading-relaxed" set:html={concert.programHtml} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {edition.musicians.length > 0 && (
+      <section class="max-w-7xl mx-auto px-6 py-16">
+        <h3 class="font-serif text-3xl font-bold text-[#1A1A1A] text-center mb-12">{t('past.musicians')}</h3>
+        <MusicianGrid musicians={edition.musicians} locale={locale} />
+      </section>
+    )}
+  </article>
+))}
+
+<style>
+  .review :global(p + p) { margin-top: 1.25rem; }
+  .program :global(p) { padding: 0.625rem 0; border-top: 1px solid rgb(0 0 0 / 0.08); }
+</style>
