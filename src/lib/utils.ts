@@ -12,24 +12,28 @@ export async function renderMarkdown(content: string): Promise<string> {
 
 /**
  * Format a concert date for display.
- * @param dateStr - ISO date string from TinaCMS (e.g. "2026-08-20T19:00:00.000Z")
+ * @param dateStr - ISO date string from TinaCMS (UTC, e.g. "2026-08-20T17:00:00.000Z" = 19:00 in Champagne)
  * @param locale - 'fr' or 'en'
  */
 export function formatConcertDate(dateStr: string, locale: 'fr' | 'en'): string {
   const date = new Date(dateStr);
+  // TinaCMS enregistre en UTC ; le site affiche l'heure locale du festival.
+  const timeZone = 'Europe/Paris';
   if (locale === 'fr') {
     return date.toLocaleDateString('fr-FR', {
       day: 'numeric',
       month: 'long',
       year: 'numeric',
-    }) + ' — ' + date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      timeZone,
+    }) + ' — ' + date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone });
   }
   return date.toLocaleDateString('en-US', {
     weekday: 'long',
     month: 'long',
     day: 'numeric',
     year: 'numeric',
-  }) + ' — ' + date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    timeZone,
+  }) + ' — ' + date.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZone });
 }
 
 /**

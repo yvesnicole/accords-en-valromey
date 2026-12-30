@@ -36,7 +36,7 @@ Sync with `origin/main` (editors commit there through TinaCMS). Ask for what is 
 - **Ticketing:** `TICKETING_OPEN` in `src/data/edition.ts` hides prices and the HelloAsso widget. Set it to `true` only after updating `BASE` and the prices.
 - **Next concert:** the home page shows the first concert of the edition, even after it has taken place, unless the code compares dates and the site is rebuilt.
 - **Pairs:** each item has one FR and one EN file with the same ASCII `translationKey`. Name new files after the key. Identify existing ones by frontmatter, not filename: `mariam-chitanava.mdx` holds another musician.
-- **Times:** write the local time with a `Z` (`2027-08-20T19:00:00.000Z` = 19:00 in Champagne). Netlify formats in UTC; a local build needs `TZ=UTC` or it shows 21:00.
+- **Times:** stored in UTC, displayed in Europe/Paris by `formatConcertDate`. 19:00 in Champagne is `T17:00:00.000Z` in summer (`T18:00:00.000Z` in winter). In the admin, editors in France simply pick 19:00.
 - **Images:** in `public/images/`, lowercase ASCII names, no spaces, under 500 KB. They are served as is, with no optimisation: `sips -Z 1600 -s format jpeg -s formatOptions 75 in.jpg --out out.jpg`.
 - **HelloAsso** returns 403 to `curl`. Ask the user to open the links in a browser; do not report them as broken or as verified.
 

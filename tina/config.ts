@@ -39,6 +39,8 @@ export default defineConfig({
             name: 'date',
             label: 'Date et heure',
             required: true,
+            description: 'Heure de Champagne-en-Valromey (heure de Paris).',
+            ui: { dateFormat: 'DD/MM/YYYY', timeFormat: 'HH:mm' },
           },
           {
             type: 'string',

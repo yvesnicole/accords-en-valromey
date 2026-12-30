@@ -21,7 +21,7 @@ if [ -z "$n" ]; then echo "FAIL types: astro check did not finish"; tail -20 "$t
 elif [ "$n" -gt "$BASELINE_ERRORS" ]; then echo "FAIL types: $n errors (baseline $BASELINE_ERRORS)"; grep ' error ' "$tmp/types.txt" | cut -c1-200; fail=1
 else echo "OK   types: $n errors (baseline $BASELINE_ERRORS)"; fi
 
-# Netlify builds in UTC; concert times depend on it.
+# Same timezone as Netlify.
 if TZ=UTC npm run build > "$tmp/build" 2>&1; then echo "OK   build: $(grep -oE '[0-9]+ page\(s\) built' "$tmp/build")"
 else echo "FAIL build"; tail -40 "$tmp/build"; fail=1; fi
 [ $fail -eq 0 ] && echo "READY" || echo "NOT READY"
